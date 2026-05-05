@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HopeConnect</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+    background-image: url("https://cdn.britannica.com/64/108264-004-FF049298.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+    text-align:center;
+    padding:20px;
+    font-size:24px;
+    font-weight:bold;
+    background: rgba(0,0,0,0.4);
+}
+
+/* NAV */
+nav {
+    display:none;
+    text-align:center;
+    padding:10px;
+    background: rgba(0,0,0,0.5);
+}
+
+nav button {
+    margin:6px;
+    padding:10px 18px;
+    border:none;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+section {
+    display:none;
+    padding:20px;
+}
+
+/* CONTAINER */
+.container {
+    width:380px;
+    margin:40px auto;
+    padding:25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius:15px;
+}
+
+/* INPUT */
+input,select {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+/* BUTTON */
+button.submit {
+    width:100%;
+    padding:12px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    border-radius:25px;
+    margin:12px 0;
+}
+
+button.back {
+    width:100%;
+    padding:10px;
+    background:#2196f3;
+    color:white;
+    border:none;
+    border-radius:25px;
+}
+
+/* LIST */
+ul {list-style:none; padding:0;}
+ul li {
+    background:rgba(0,0,0,0.5);
+    margin:6px 0;
+    padding:10px;
+    border-radius:8px;
+}
+
+h2 {text-align:center;}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+HopeConnect – Helping Poor People
+</div>
+
+<nav id="navBar">
+<button onclick="show('home')">Home</button>
+<button onclick="show('sponsor')">Sponsors</button>
+<button onclick="show('trust')">Trusts</button>
+<button onclick="show('company')">Companies</button>
+<button onclick="show('hotel')">Hotels</button>
+<button onclick="show('help')">Help</button>
+</nav>
+
+<!-- ENTRY -->
+<section id="entry">
+<div class="container">
+<h2>Welcome</h2>
+<button class="submit" onclick="show('login')">Login</button>
+<button class="submit" onclick="show('signup')">Sign Up</button>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<div class="container">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPass" placeholder="Password">
+<button class="submit" onclick="loginUser()">Login</button>
+<button class="back" onclick="show('entry')">Back</button>
+</div>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+<div class="container">
+<h2>Sign Up</h2>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="pass" placeholder="Password">
+<input type="password" id="confirm" placeholder="Confirm Password">
+
+<button class="submit" onclick="signupUser()">Sign Up</button>
+<button class="back" onclick="show('entry')">Back</button>
+</div>
+</section>
+
+<!-- HOME -->
+<section id="home">
+<div class="container">
+<h2 id="welcomeUser">Welcome</h2>
+<p style="text-align:center;">
+We aim to support poor people by providing food, jobs, and basic needs.
+</p>
+</div>
+</section>
+
+<!-- SPONSOR -->
+<section id="sponsor">
+<div class="container">
+<h2>Sponsor</h2>
+<input id="sName" placeholder="Name">
+<input id="sAmount" placeholder="Monthly Amount (₹)">
+<button class="submit" onclick="submitSponsor()">Submit</button>
+<ul id="sponsorList"></ul>
+</div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+<div class="container">
+<h2>Trust</h2>
+<input id="tName" placeholder="Name">
+<input id="tLocation" placeholder="Location">
+<button class="submit" onclick="submitTrust()">Submit</button>
+<ul id="trustList"></ul>
+</div>
+</section>
+
+<!-- COMPANY -->
+<section id="company">
+<div class="container">
+<h2>Company</h2>
+<input id="cName" placeholder="Name">
+<input id="cRole" placeholder="Role">
+<button class="submit" onclick="submitCompany()">Submit</button>
+<ul id="companyList"></ul>
+</div>
+</section>
+
+<!-- HOTEL -->
+<section id="hotel">
+<div class="container">
+<h2>Hotel</h2>
+<input id="hName" placeholder="Name">
+<input id="hFood" placeholder="Food">
+<button class="submit" onclick="submitHotel()">Submit</button>
+<ul id="hotelList"></ul>
+</div>
+</section>
+
+<!-- HELP -->
+<section id="help">
+<div class="container">
+<h2>Help</h2>
+<input id="helpname" placeholder="Name">
+<select id="helpType">
+<option>Money</option>
+<option>Food</option>
+<option>Job</option>
+</select>
+<input id="helpDesc" placeholder="Need">
+<button class="submit" onclick="submitHelp()">Submit</button>
+<ul id="helpList"></ul>
+</div>
+</section>
+
+<script>
+
+let isLoggedIn = false;
+
+// START
+window.onload = function(){
+show("entry");
+}
+
+// NAVIGATION
+function show(id){
+
+if(!isLoggedIn && !["entry","login","signup"].includes(id)){
+return;
+}
+
+// hide all
+document.querySelectorAll("section").forEach(sec=>{
+sec.style.display = "none";
+});
+
+// show selected
+document.getElementById(id).style.display = "block";
+}
+
+// LOGIN
+function loginUser(){
+
+let emailVal = document.getElementById("loginEmail").value;
+let passVal = document.getElementById("loginPass").value;
+
+if(emailVal=="" || passVal==""){
+alert("Fill all fields");
+return;
+}
+
+isLoggedIn = true;
+document.getElementById("navBar").style.display = "block";
+
+document.getElementById("welcomeUser").innerText =
+"Welcome " + emailVal.split("@")[0];
+
+show("home");
+}
+
+// SIGNUP
+function signupUser(){
+
+let nameVal = document.getElementById("name").value;
+let phoneVal = document.getElementById("phone").value;
+let emailVal = document.getElementById("email").value;
+let passVal = document.getElementById("pass").value;
+let confirmVal = document.getElementById("confirm").value;
+
+if(nameVal=="" || phoneVal=="" || emailVal=="" || passVal=="" || confirmVal==""){
+alert("Fill all fields");
+return;
+}
+
+if(passVal !== confirmVal){
+alert("Passwords do not match");
+return;
+}
+
+isLoggedIn = true;
+document.getElementById("navBar").style.display = "block";
+
+document.getElementById("welcomeUser").innerText =
+"Welcome " + nameVal;
+
+show("home");
+}
+
+// SPONSOR
+function submitSponsor(){
+
+let name = document.getElementById("sName").value;
+let amount = document.getElementById("sAmount").value;
+
+if(name=="" || amount==""){
+alert("Fill all fields");
+return;
+}
+
+let li = document.createElement("li");
+li.textContent = name + " will donate ₹" + amount + " every month";
+
+document.getElementById("sponsorList").appendChild(li);
+
+document.getElementById("sName").value="";
+document.getElementById("sAmount").value="";
+}
+
+// TRUST
+function submitTrust(){
+let li=document.createElement("li");
+li.textContent=document.getElementById("tName").value+" - "+document.getElementById("tLocation").value;
+document.getElementById("trustList").appendChild(li);
+}
+
+// COMPANY
+function submitCompany(){
+let li=document.createElement("li");
+li.textContent=document.getElementById("cName").value+" - "+document.getElementById("cRole").value;
+document.getElementById("companyList").appendChild(li);
+}
+
+// HOTEL
+function submitHotel(){
+let li=document.createElement("li");
+li.textContent=document.getElementById("hName").value+" - "+document.getElementById("hFood").value;
+document.getElementById("hotelList").appendChild(li);
+}
+
+// HELP
+function submitHelp(){
+
+let type = document.getElementById("helpType").value;
+let desc = document.getElementById("helpDesc").value;
+
+if(desc==""){
+alert("Please enter your need");
+return;
+}
+
+let li = document.createElement("li");
+li.textContent = type + " - " + desc;
+
+document.getElementById("helpList").appendChild(li);
+
+alert("Your request has been submitted. You will get help very soon!");
+
+document.getElementById("helpDesc").value="";
+}
+
+</script>
+
+</body>
+</html>
